@@ -1,0 +1,127 @@
+/* ============================================================
+   Eclipso Studio-Style Header  |  Squarespace 7.1
+   ============================================================
+   HOW TO USE:
+   1. In Squarespace: Design → Custom CSS → paste this file
+   2. In Header settings: set Header Position to "Overlay"
+   3. Add the JS from eclipso-header-scroll.js via:
+      Settings → Advanced → Code Injection → Footer
+   ============================================================ */
+
+/* --- Base: transparent, fixed over page --- */
+#header {
+  background: transparent !important;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+#header .header-inner {
+  background: transparent !important;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+/* --- Scrolled state (class added by JS) --- */
+#header.header--scrolled {
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+#header.header--scrolled .header-inner {
+  background: transparent !important;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+/* --- Logo --- */
+#header .header-title-logo img {
+  transition: opacity 0.2s ease;
+  height: 34px;
+  width: auto;
+}
+
+#header .header-title-logo img:hover {
+  opacity: 0.8;
+}
+
+/* --- Nav links (transparent state, e.g. over dark hero) --- */
+#header .header-nav-item--folder > a,
+#header .header-nav-item a {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+#header .header-nav-item--folder > a:hover,
+#header .header-nav-item a:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Nav links (scrolled state) */
+#header.header--scrolled .header-nav-item--folder > a,
+#header.header--scrolled .header-nav-item a {
+  color: #1a1a1a !important;
+}
+
+#header.header--scrolled .header-nav-item--folder > a:hover,
+#header.header--scrolled .header-nav-item a:hover {
+  color: #000 !important;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* --- CTA button: pill, white on transparent / dark on scrolled --- */
+#header .header-actions-cta a,
+#header .header-actions .btn {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  background: #fff !important;
+  color: #0a0a0a !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 10px 22px !important;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#header .header-actions-cta a:hover,
+#header .header-actions .btn:hover {
+  background: #f2f2f2 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* CTA (scrolled) — inverted to dark pill */
+#header.header--scrolled .header-actions-cta a,
+#header.header--scrolled .header-actions .btn {
+  background: #0a0a0a !important;
+  color: #fff !important;
+}
+
+#header.header--scrolled .header-actions-cta a:hover,
+#header.header--scrolled .header-actions .btn:hover {
+  background: #222 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Mobile hamburger icon --- */
+#header .header-burger-line {
+  background-color: #fff !important;
+  transition: background-color 0.2s ease;
+}
+
+#header.header--scrolled .header-burger-line {
+  background-color: #0a0a0a !important;
+}
+
+/* --- Smooth inner-height transition on scroll --- */
+#header .header-inner {
+  transition: padding 0.4s ease;
+}

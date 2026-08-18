@@ -1,0 +1,108 @@
+/* ============================================================
+   Gallery Block Marquee  |  Squarespace 7.1
+   ============================================================
+   HOW TO USE:
+   1. Paste this into Design → Custom CSS
+   2. Paste gallery-marquee.js into Settings → Advanced →
+      Code Injection → Footer (wrapped in <script> tags)
+
+   ADJUST:
+   --marquee-height  : image row height (default 220px)
+   --marquee-gap     : space between images (default 12px)
+   --marquee-speed   : seconds per full loop (default 35s)
+   ============================================================ */
+
+:root {
+  --marquee-height: 220px;
+  --marquee-gap: 12px;
+  --marquee-speed: 35s;
+}
+
+/* Clip the gallery to hide overflow on both sides */
+.sqs-block-gallery {
+  overflow: hidden !important;
+}
+
+/* Hide Squarespace's own scrollbar if any */
+.sqs-block-gallery .gallery-grid-wrapper {
+  overflow: visible !important;
+}
+
+/* The scrolling track (class added by JS) */
+.gallery-marquee-track {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: var(--marquee-gap);
+  width: max-content;
+  animation: gallery-marquee var(--marquee-speed) linear infinite;
+  /* Override Squarespace grid layout */
+  grid-template-columns: unset !important;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Pause on hover */
+.gallery-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Each gallery item: fixed height, width follows aspect ratio */
+.gallery-marquee-track > li,
+.gallery-marquee-track > .gallery-grid-item {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: var(--marquee-height) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Images fill the item height */
+.gallery-marquee-track img {
+  height: var(--marquee-height) !important;
+  width: auto !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 6px; /* remove if you want sharp corners */
+}
+
+/* Hide any Squarespace caption overlay on the marquee */
+.gallery-marquee-track .gallery-grid-item-content {
+  height: 100% !important;
+}
+
+/* The keyframe: scrolls exactly half the total width.
+   JS doubles the items so at -50% it wraps back to the
+   exact same visual position — giving a seamless loop. */
+@keyframes gallery-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Fade edges (optional) */
+.sqs-block-gallery::before,
+.sqs-block-gallery::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sqs-block-gallery {
+  position: relative;
+}
+
+.sqs-block-gallery::before {
+  left: 0;
+  background: linear-gradient(to right, var(--background-color, #fff), transparent);
+}
+
+.sqs-block-gallery::after {
+  right: 0;
+  background: linear-gradient(to left, var(--background-color, #fff), transparent);
+}
